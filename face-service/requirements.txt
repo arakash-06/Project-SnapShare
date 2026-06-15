@@ -1,0 +1,6 @@
+flask
+flask-cors
+insightface
+opencv-python
+numpy
+onnxruntime

@@ -4,7 +4,11 @@ const cors = require("cors");
 
 const eventRoutes = require("./routes/eventRoutes");
 const photoRoutes = require("./routes/photoRoutes");
+const folderRoutes = require("./routes/folderRoutes");
 const faceRoutes = require("./routes/faceRoutes");
+const authRoutes = require("./routes/authRoutes");
+const studioRoutes = require("./routes/studioRoutes");
+const userRoutes = require("./routes/userRoutes");
 
 const app = express();
 
@@ -22,8 +26,15 @@ app.use("/event", eventRoutes);
 // Photo Routes
 app.use("/photos", photoRoutes);
 
+// Folder Routes
+app.use("/folder", folderRoutes);
+
 // Face Routes
 app.use("/api/face", faceRoutes);
+ 
+app.use("/api/auth", authRoutes);
+app.use("/api/studios", studioRoutes);
+app.use("/api/users", userRoutes);
 
 // Serve Uploaded Images
 app.use(

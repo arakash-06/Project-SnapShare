@@ -1,32 +1,11 @@
-import axios from "axios";
+import api from "./api";
 
-const API = "http://localhost:5000/api/face";
-
-export const searchPhotos = (
-  image,
-  eventId
-) => {
-
+export const searchPhotos = (image, eventId) => {
   const formData = new FormData();
+  formData.append("image", image);
+  formData.append("eventId", eventId);
 
-  formData.append(
-    "image",
-    image
-  );
-
-  formData.append(
-    "eventId",
-    eventId
-  );
-
-  return axios.post(
-    `${API}/search`,
-    formData,
-    {
-      headers: {
-        "Content-Type":
-          "multipart/form-data",
-      },
-    }
-  );
+  return api.post("/api/face/search", formData, {
+    headers: { "Content-Type": "multipart/form-data" },
+  });
 };

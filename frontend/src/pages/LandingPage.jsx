@@ -1,107 +1,202 @@
 import { useNavigate } from "react-router-dom";
+import BrandLogo from "../components/ui/BrandLogo";
+import Button from "../components/ui/Button";
+import AnimatedSection from "../components/ui/AnimatedSection";
+import PhotoMosaic from "../components/ui/PhotoMosaic";
+import Marquee from "../components/ui/Marquee";
+import Spotlight from "../components/ui/Spotlight";
+import Testimonials from "../components/ui/Testimonials";
 
 function LandingPage() {
   const navigate = useNavigate();
 
+  const marqueeItems = ["Weddings", "Corporate Events", "Birthdays", "Galas", "Concerts", "Reunions", "Festivals", "Private Parties"];
+
+  const bentoFeatures = [
+    {
+      size: "md:col-span-2 md:row-span-2",
+      title: "Instant QR Entry",
+      desc: "Unique high-resolution QR codes let guests access their private photo portal in one scan.",
+      num: "01",
+      gradient: "from-accent-50 to-white",
+    },
+    {
+      size: "md:col-span-1",
+      title: "Face Match AI",
+      desc: "Privacy-first facial search finds every photo you're in.",
+      num: "02",
+      gradient: "from-rose-gold/10 to-white",
+    },
+    {
+      size: "md:col-span-1",
+      title: "Bulk Upload",
+      desc: "Import hundreds of photos in seconds.",
+      num: "03",
+      gradient: "from-emerald-50 to-white",
+    },
+    {
+      size: "md:col-span-2",
+      title: "Editorial Galleries",
+      desc: "Responsive, magazine-quality photo grids that look stunning on every device.",
+      num: "04",
+      gradient: "from-brand-100 to-white",
+    },
+  ];
+
+  const steps = [
+    { step: "01", title: "Create Event", desc: "Register your event and get a unique QR code instantly." },
+    { step: "02", title: "Upload Photos", desc: "Bulk import your event photography with drag-and-drop." },
+    { step: "03", title: "Share QR Code", desc: "Guests scan and find their photos via secure face search." },
+  ];
+
   return (
-    <div className="min-h-screen bg-zinc-50 flex flex-col text-zinc-900 selection:bg-zinc-900 selection:text-white">
-      {/* Header */}
-      <header className="w-full max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <span className="p-1.5 bg-zinc-900 text-white rounded-lg flex items-center justify-center">
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-              <path strokeLinecap="round" strokeLinejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
-          </span>
-          <span className="font-bold tracking-tight text-xl">SnapShare</span>
-        </div>
-        <button
-          onClick={() => navigate("/dashboard")}
-          className="text-sm font-semibold text-zinc-900 hover:text-zinc-600 transition-colors"
-        >
-          Admin Console
-        </button>
-      </header>
-
-      {/* Hero Section */}
-      <main className="flex-1 flex flex-col justify-center max-w-5xl mx-auto px-6 py-12 md:py-24 text-center">
-        <span className="inline-flex self-center items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-zinc-100 text-zinc-800 border border-zinc-200 mb-6">
-          📸 Next-Generation Event Sharing
-        </span>
-        
-        <h1 className="font-serif text-5xl md:text-7xl font-semibold tracking-tight text-zinc-950 max-w-4xl mx-auto leading-tight md:leading-[1.1]">
-          Beautiful event galleries, shared instantly.
-        </h1>
-        
-        <p className="text-zinc-600 mt-6 text-lg md:text-xl max-w-2xl mx-auto font-normal">
-          An elegant platform for hosts to curate event photos and for guests to find their memories in seconds using secure facial search.
-        </p>
-
-        <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center items-center">
-          <button
-            onClick={() => navigate("/dashboard")}
-            className="w-full sm:w-auto bg-zinc-900 text-white font-semibold px-8 py-4 rounded-xl hover:bg-zinc-800 transition duration-200 shadow-md shadow-zinc-900/10 cursor-pointer"
-          >
-            Create Your Event
-          </button>
-          
-          <button
-            onClick={() => navigate("/events")}
-            className="w-full sm:w-auto bg-white border border-zinc-200 text-zinc-900 font-semibold px-8 py-4 rounded-xl hover:bg-zinc-50 transition duration-200 cursor-pointer"
-          >
-            Explore Galleries
-          </button>
-        </div>
-
-        {/* Feature Grid */}
-        <div className="mt-20 md:mt-32 grid md:grid-cols-3 gap-8 text-left border-t border-zinc-200/80 pt-16">
-          <div className="space-y-3">
-            <div className="w-10 h-10 rounded-lg bg-zinc-100 flex items-center justify-center text-zinc-900 border border-zinc-200/50">
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
-              </svg>
-            </div>
-            <h3 className="font-semibold text-zinc-900 text-lg">Instant QR Entry</h3>
-            <p className="text-zinc-600 text-sm leading-relaxed">
-              Every event has a unique, high-resolution QR code. Guests simply scan to instantly visit their private photo retrieval page.
-            </p>
-          </div>
-
-          <div className="space-y-3">
-            <div className="w-10 h-10 rounded-lg bg-zinc-100 flex items-center justify-center text-zinc-900 border border-zinc-200/50">
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-            </div>
-            <h3 className="font-semibold text-zinc-900 text-lg">Sleek Photo Curations</h3>
-            <p className="text-zinc-600 text-sm leading-relaxed">
-              Upload event photos in bulk. Display images in responsive, editorial grids that load rapidly on mobile and desktop.
-            </p>
-          </div>
-
-          <div className="space-y-3">
-            <div className="w-10 h-10 rounded-lg bg-zinc-100 flex items-center justify-center text-zinc-900 border border-zinc-200/50">
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.57-.598-3.751h-.013A11.959 11.959 0 0112 2.714z" />
-              </svg>
-            </div>
-            <h3 className="font-semibold text-zinc-900 text-lg">Secure Face Match</h3>
-            <p className="text-zinc-600 text-sm leading-relaxed">
-              Privacy-first facial indexing: guests upload a selfie to securely find matching photos. Embeddings are processed without storing personal data.
-            </p>
+    <div className="min-h-screen bg-canvas text-brand-900 overflow-x-hidden selection:bg-accent-100 selection:text-brand-900">
+      {/* Nav */}
+      <nav className="fixed top-0 inset-x-0 z-50 glass-nav">
+        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+          <BrandLogo size="md" />
+          <div className="flex items-center gap-6">
+            <button onClick={() => navigate("/events")} className="hidden sm:block text-xs text-brand-500 hover:text-accent-600 transition duration-300 uppercase tracking-widest">
+              Galleries
+            </button>
+            <Button variant="accent" size="sm" shine onClick={() => navigate("/dashboard")}>
+              Host Console
+            </Button>
           </div>
         </div>
-      </main>
+      </nav>
 
-      {/* Footer */}
-      <footer className="border-t border-zinc-200/60 bg-white">
-        <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500">
-          <p>© 2026 SnapShare Technologies. All rights reserved.</p>
-          <div className="flex gap-4 mt-4 sm:mt-0">
-            <span className="hover:text-zinc-800 cursor-pointer">Privacy Policy</span>
-            <span className="hover:text-zinc-800 cursor-pointer">Terms of Service</span>
+      {/* Hero */}
+      <Spotlight className="hero-premium min-h-screen flex items-center pt-16">
+        <div className="max-w-7xl mx-auto px-6 py-20 lg:py-28 w-full">
+          <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-brand-200/80 text-xs text-accent-600 mb-8 animate-fade-up shadow-sm">
+                <span className="w-1.5 h-1.5 rounded-full bg-accent-500 animate-pulse" />
+                <span className="uppercase tracking-[0.15em] font-medium">Event Photography Platform</span>
+              </div>
+
+              <h1 className="animate-fade-up delay-100">
+                <span className="block font-display text-6xl md:text-7xl lg:text-8xl font-light leading-[0.95] tracking-tight text-brand-900">
+                  Every moment,
+                </span>
+                <span className="block font-serif text-6xl md:text-7xl lg:text-8xl font-semibold italic leading-[0.95] tracking-tight text-gradient-champagne mt-1">
+                  captured & shared.
+                </span>
+              </h1>
+
+              <p className="mt-8 text-lg text-brand-500 max-w-md leading-relaxed font-light animate-fade-up delay-200">
+                The premium platform for event hosts to curate stunning photo galleries and for guests to discover their memories through intelligent face search.
+              </p>
+
+              <div className="mt-10 flex flex-col sm:flex-row gap-4 animate-fade-up delay-300">
+                <Button variant="accent" size="lg" shine onClick={() => navigate("/create-event")}>
+                  Create Your Event
+                </Button>
+                <Button variant="secondary" size="lg" onClick={() => navigate("/events")}>
+                  View Demo Events
+                </Button>
+              </div>
+
+              <div className="mt-16 flex items-center gap-8 animate-fade-up delay-500">
+                {[
+                  { n: "10K+", l: "Events" },
+                  { n: "2M+", l: "Photos" },
+                  { n: "<2s", l: "Face Search" },
+                ].map((s) => (
+                  <div key={s.l}>
+                    <div className="font-display text-3xl text-accent-600">{s.n}</div>
+                    <div className="text-[10px] uppercase tracking-[0.2em] text-brand-400 mt-0.5">{s.l}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="animate-slide-in-right delay-300 hidden lg:block">
+              <PhotoMosaic />
+            </div>
           </div>
+        </div>
+      </Spotlight>
+
+      <Marquee items={marqueeItems} />
+
+      <Testimonials />
+
+      {/* Bento Features */}
+      <section className="py-24 md:py-32 relative bg-white">
+        <div className="max-w-6xl mx-auto px-6">
+          <AnimatedSection className="text-center mb-16">
+            <p className="text-xs uppercase tracking-[0.25em] text-accent-500/80 mb-4">Capabilities</p>
+            <h2 className="font-display text-4xl md:text-5xl font-light text-brand-900">
+              Built for <span className="italic text-gradient-champagne">memorable</span> events
+            </h2>
+            <div className="divider-ornament mt-8 max-w-xs mx-auto">
+              <span className="text-accent-400/60 text-lg">✦</span>
+            </div>
+          </AnimatedSection>
+
+          <div className="grid md:grid-cols-3 gap-4 auto-rows-fr">
+            {bentoFeatures.map((f, i) => (
+              <AnimatedSection key={f.num} delay={i * 100} className={f.size}>
+                <div className={`gradient-border rounded-2xl p-6 md:p-8 h-full card-premium group bg-gradient-to-br ${f.gradient} shadow-sm`}>
+                  <span className="font-display text-5xl text-accent-200 group-hover:text-accent-300 transition-colors duration-500">{f.num}</span>
+                  <h3 className="font-display text-2xl text-brand-900 mt-4 group-hover:text-accent-600 transition-colors">{f.title}</h3>
+                  <p className="text-brand-500 text-sm mt-2 leading-relaxed">{f.desc}</p>
+                  <div className="mt-6 h-px w-0 group-hover:w-full bg-gradient-to-r from-accent-400/50 to-transparent transition-all duration-700" />
+                </div>
+              </AnimatedSection>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section className="py-24 border-t border-brand-200/60 bg-canvas">
+        <div className="max-w-4xl mx-auto px-6">
+          <AnimatedSection className="text-center mb-16">
+            <p className="text-xs uppercase tracking-[0.25em] text-accent-500/80 mb-4">Process</p>
+            <h2 className="font-display text-4xl font-light text-brand-900">Three steps to magic</h2>
+          </AnimatedSection>
+
+          <div className="space-y-0 relative">
+            <div className="absolute left-8 top-0 bottom-0 w-px bg-gradient-to-b from-accent-400/50 via-accent-200/40 to-transparent hidden md:block" />
+            {steps.map((s, i) => (
+              <AnimatedSection key={s.step} delay={i * 150}>
+                <div className="flex gap-6 md:gap-10 items-start py-8 group">
+                  <div className="w-16 h-16 rounded-2xl bg-white border border-brand-200 flex items-center justify-center shrink-0 group-hover:border-accent-300 transition-all duration-500 group-hover:scale-105 shadow-sm">
+                    <span className="font-display text-2xl text-accent-600">{s.step}</span>
+                  </div>
+                  <div className="pt-2">
+                    <h3 className="font-display text-2xl text-brand-900 group-hover:text-accent-600 transition-colors">{s.title}</h3>
+                    <p className="text-brand-500 mt-2 text-sm leading-relaxed max-w-md">{s.desc}</p>
+                  </div>
+                </div>
+              </AnimatedSection>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-24 relative overflow-hidden bg-white">
+        <div className="absolute inset-0 bg-gradient-to-r from-accent-50/80 via-transparent to-rose-gold/10" />
+        <AnimatedSection animation="reveal-scale" className="max-w-2xl mx-auto px-6 text-center relative">
+          <h2 className="font-display text-5xl md:text-6xl font-light leading-tight text-brand-900">
+            Your next event<br />
+            <span className="italic text-gradient-champagne">deserves this.</span>
+          </h2>
+          <p className="text-brand-500 mt-6 text-sm">Free to start. No credit card. Gallery live in minutes.</p>
+          <Button variant="accent" size="lg" shine className="mt-10" onClick={() => navigate("/create-event")}>
+            Create Your First Event
+          </Button>
+        </AnimatedSection>
+      </section>
+
+      <footer className="border-t border-brand-200/60 py-10 bg-canvas">
+        <div className="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <BrandLogo size="sm" />
+          <p className="text-[10px] text-brand-400 uppercase tracking-widest">© 2026 SnapShare Studio</p>
         </div>
       </footer>
     </div>

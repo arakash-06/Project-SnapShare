@@ -66,7 +66,7 @@ router.get(
 
   authenticateUser,
 
-  authorizeRoles("platform_admin", "studio_owner", "manager", "staff"),
+  authorizeRoles("platform_admin", "studio_owner", "manager", "staff", "client"),
 
   getEvents
 

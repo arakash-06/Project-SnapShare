@@ -4,6 +4,8 @@ const {
   isPlatformAdmin,
   isStudioOwner,
   isManager,
+  isStaff,
+  STAFF_ROLES,
   getAllowedCreateRoles,
   getUserId,
   normalizeRole,
@@ -91,13 +93,57 @@ const createTeamMember = async (req, res) => {
 
 const getTeamMembers = async (req, res) => {
   try {
-    const filter = getTeamFilter(req.user, req.query.studioId);
+    let filter = getTeamFilter(req.user, req.query.studioId);
 
     if (!filter) {
       return res.status(400).json({
         success: false,
         message: "studioId query param required for platform admin",
       });
+    }
+
+    const userId = getUserId(req.user);
+
+    if (req.user && !isPlatformAdmin(req.user)) {
+      if (isManager(req.user)) {
+        const Event = require("../models/Event");
+        const events = await Event.find({
+          studioId: req.user.studioId,
+          $or: [{ assignedManagerIds: userId }, { createdBy: userId }],
+        }).select("assignedStaffIds");
+
+        const staffIds = events.reduce((acc, e) => {
+          (e.assignedStaffIds || []).forEach((id) => acc.add(String(id)));
+          return acc;
+        }, new Set());
+
+        filter = {
+          studioId: req.user.studioId,
+          role: { $in: STAFF_ROLES },
+          $or: [
+            { managerId: userId },
+            { _id: { $in: Array.from(staffIds) } },
+          ],
+        };
+      } else if (isStaff(req.user)) {
+        const Event = require("../models/Event");
+        const events = await Event.find({
+          studioId: req.user.studioId,
+          assignedStaffIds: userId,
+        }).select("assignedManagerIds createdBy");
+
+        const managerIds = events.reduce((acc, e) => {
+          (e.assignedManagerIds || []).forEach((id) => acc.add(String(id)));
+          if (e.createdBy) acc.add(String(e.createdBy));
+          return acc;
+        }, new Set());
+
+        filter = {
+          studioId: req.user.studioId,
+          role: { $in: ["manager", "lead_editor", "studio_owner"] },
+          _id: { $in: Array.from(managerIds) },
+        };
+      }
     }
 
     const users = await User.find(filter)
@@ -262,6 +308,30 @@ const getDashboardStats = async (req, res) => {
     const userId = getUserId(req.user);
     const role = normalizeRole(req.user.role);
 
+    if (role === "client") {
+      const dbUser = await User.findById(userId);
+      if (!dbUser) {
+        return res.status(404).json({ success: false, message: "User not found" });
+      }
+      const clientEvents = await Event.find({
+        $or: [
+          { clientEmail: dbUser.email },
+          { clientPhone: dbUser.phone },
+        ],
+      }).select("_id");
+
+      const eventIds = clientEvents.map((e) => e._id);
+      const photosCount = await Photo.countDocuments({ eventId: { $in: eventIds } });
+
+      return res.status(200).json({
+        success: true,
+        stats: {
+          events: clientEvents.length,
+          photos: photosCount,
+        },
+      });
+    }
+
     let eventFilter = { ...studioFilter };
     if (role === "manager") {
       eventFilter = {
@@ -275,14 +345,19 @@ const getDashboardStats = async (req, res) => {
     const todayStart = new Date();
     todayStart.setHours(0, 0, 0, 0);
 
+    // Fetch accessible event IDs to filter photo counts
+    const accessibleEvents = await Event.find(eventFilter).select("_id");
+    const eventIds = accessibleEvents.map(e => e._id);
+    const photoFilter = { ...studioFilter, eventId: { $in: eventIds } };
+
     const [events, photos, managers, staff, todayUploads, assignedStaff] = await Promise.all([
-      Event.countDocuments(eventFilter),
-      Photo.countDocuments(studioFilter),
+      Promise.resolve(accessibleEvents.length),
+      Photo.countDocuments(photoFilter),
       User.countDocuments({ ...studioFilter, role: { $in: ["manager", "lead_editor"] } }),
       role === "manager"
         ? User.countDocuments({ ...studioFilter, role: { $in: ["staff", "photographer"] }, managerId: userId })
         : User.countDocuments({ ...studioFilter, role: { $in: ["staff", "photographer"] } }),
-      Photo.countDocuments({ ...studioFilter, createdAt: { $gte: todayStart } }),
+      Photo.countDocuments({ ...photoFilter, createdAt: { $gte: todayStart } }),
       role === "manager"
         ? User.countDocuments({ ...studioFilter, role: { $in: ["staff", "photographer"] }, managerId: userId })
         : Promise.resolve(0),

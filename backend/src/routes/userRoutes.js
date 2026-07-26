@@ -62,7 +62,7 @@ router.get(
 
   authenticateUser,
 
-  authorizeRoles("platform_admin", "studio_owner", "manager"),
+  authorizeRoles("platform_admin", "studio_owner", "manager", "staff", "photographer", "lead_editor"),
 
   getTeamMembers
 

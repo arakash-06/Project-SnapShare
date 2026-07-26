@@ -30,6 +30,11 @@ import Team from "../pages/Team";
 
 import Studios from "../pages/Studios";
 
+import Leads from "../pages/Leads";
+
+import PublicLeadForm from "../pages/PublicLeadForm";
+import ClientPortal from "../pages/ClientPortal";
+
 import ProtectedRoute from "./ProtectedRoute";
 
 
@@ -56,7 +61,7 @@ const routes = [
 
     element: (
 
-      <ProtectedRoute roles={[...STUDIO_TEAM, ...PLATFORM_ADMIN]}>
+      <ProtectedRoute roles={[...STUDIO_TEAM, ...PLATFORM_ADMIN, "client"]}>
 
         <Dashboard />
 
@@ -168,7 +173,7 @@ const routes = [
 
     element: (
 
-      <ProtectedRoute roles={TEAM_MANAGERS}>
+      <ProtectedRoute roles={STUDIO_TEAM}>
 
         <Team />
 
@@ -200,6 +205,25 @@ const routes = [
 
   { path: "/find-my-photos/:eventId", element: <FindMyPhotos /> },
 
+  {
+
+    path: "/leads",
+
+    element: (
+
+      <ProtectedRoute roles={TEAM_MANAGERS}>
+
+        <Leads />
+
+      </ProtectedRoute>
+
+    ),
+
+  },
+
+  { path: "/embed/leads/:studioId", element: <PublicLeadForm /> },
+  { path: "/connect/:studioId", element: <PublicLeadForm /> },
+  { path: "/portal/:leadId", element: <ClientPortal /> },
 ];
 
 

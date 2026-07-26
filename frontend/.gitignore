@@ -22,3 +22,15 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Environment files
+.env
+backend/.env
+frontend/.env
+face-service/.env
+
+# Python virtual environments
+.venv/
+venv/
+__pycache__/
+*.pyc

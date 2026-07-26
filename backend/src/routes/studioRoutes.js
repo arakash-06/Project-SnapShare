@@ -10,7 +10,12 @@ const {
   getStudioById,
   updateStudio,
   deleteStudio,
+  getPublicStudios,
+  getPublicStudioById,
 } = require("../controllers/studioController");
+
+router.get("/public/:id", getPublicStudioById);
+router.get("/public", authenticateUser, getPublicStudios);
 
 router.post(
   "/",

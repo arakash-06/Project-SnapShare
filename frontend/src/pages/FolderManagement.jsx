@@ -45,6 +45,8 @@ function FolderManagement() {
   const [copied, setCopied] = useState(false);
   const [teamStaff, setTeamStaff] = useState([]);
   const [assigningStaff, setAssigningStaff] = useState(false);
+  const [teamManagers, setTeamManagers] = useState([]);
+  const [assigningManager, setAssigningManager] = useState(false);
   const [showEditEvent, setShowEditEvent] = useState(false);
   const [editForm, setEditForm] = useState({});
   const [savingEvent, setSavingEvent] = useState(false);
@@ -62,10 +64,15 @@ function FolderManagement() {
 
       if (canManage) {
         const teamRes = await getTeamMembers();
-        const staffList = (teamRes.data?.users || []).filter((u) =>
+        const users = teamRes.data?.users || [];
+        const staffList = users.filter((u) =>
           ["staff", "photographer"].includes(u.role)
         );
+        const managerList = users.filter((u) =>
+          ["manager", "lead_editor"].includes(u.role)
+        );
         setTeamStaff(staffList);
+        setTeamManagers(managerList);
       }
     } catch (error) {
       console.error("Error loading folder data:", error);
@@ -125,6 +132,24 @@ function FolderManagement() {
       alert(error.response?.data?.message || "Failed to assign staff");
     } finally {
       setAssigningStaff(false);
+    }
+  };
+
+  const handleAssignManager = async (managerId) => {
+    if (!event) return;
+    const current = (event.assignedManagerIds || []).map((m) => m._id || m);
+    const next = current.includes(managerId)
+      ? current.filter((id) => String(id) !== String(managerId))
+      : [...current, managerId];
+
+    try {
+      setAssigningManager(true);
+      const res = await assignEventTeam(eventId, { assignedManagerIds: next });
+      if (res.data?.success) setEvent(res.data.event);
+    } catch (error) {
+      alert(error.response?.data?.message || "Failed to assign manager");
+    } finally {
+      setAssigningManager(false);
     }
   };
 
@@ -281,7 +306,7 @@ function FolderManagement() {
             </div>
             {(isStudioOwner(user) || isManager(user)) && teamStaff.length > 0 && (
               <div className="mt-4 pt-4 border-t border-brand-100">
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-brand-400 mb-2">Assigned Staff</p>
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-brand-400 mb-2">Assign Staff (Click to select)</p>
                 <div className="flex flex-wrap gap-2">
                   {teamStaff.map((member) => {
                     const assigned = (event.assignedStaffIds || []).some(
@@ -295,11 +320,38 @@ function FolderManagement() {
                         onClick={() => handleAssignStaff(member._id)}
                         className={`text-xs px-3 py-1.5 rounded-full border transition ${
                           assigned
-                            ? "bg-accent-50 border-accent-200 text-accent-700"
+                            ? "bg-accent-50 border-accent-200 text-accent-700 font-semibold"
                             : "bg-white border-brand-200 text-brand-600 hover:border-accent-200"
                         }`}
                       >
-                        {member.name}
+                        {member.name} {assigned ? "✓" : ""}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+            {isStudioOwner(user) && teamManagers.length > 0 && (
+              <div className="mt-4 pt-4 border-t border-brand-100">
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-brand-400 mb-2">Assign Managers (Click to select)</p>
+                <div className="flex flex-wrap gap-2">
+                  {teamManagers.map((member) => {
+                    const assigned = (event.assignedManagerIds || []).some(
+                      (m) => String(m._id || m) === String(member._id)
+                    );
+                    return (
+                      <button
+                        key={member._id}
+                        type="button"
+                        disabled={assigningManager}
+                        onClick={() => handleAssignManager(member._id)}
+                        className={`text-xs px-3 py-1.5 rounded-full border transition ${
+                          assigned
+                            ? "bg-accent-50 border-accent-200 text-accent-700 font-semibold"
+                            : "bg-white border-brand-200 text-brand-600 hover:border-accent-200"
+                        }`}
+                      >
+                        {member.name} {assigned ? "✓" : ""}
                       </button>
                     );
                   })}

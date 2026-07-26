@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { getTeamMembers, createTeamMember, updateTeamMember, deleteTeamMember } from "../services/userService";
 import { useAuth } from "../context/AuthContext";
-import { canManageTeam, getRoleLabel, isStudioOwner, isManager } from "../services/authService";
+import { canManageTeam, getRoleLabel, isStudioOwner, isManager, isStaff } from "../services/authService";
 import DashboardLayout from "../layouts/DashboardLayout";
 import Button from "../components/ui/Button";
 import Badge from "../components/ui/Badge";
@@ -37,7 +37,7 @@ function Team() {
   };
 
   useEffect(() => {
-    if (user && canManageTeam(user)) loadTeam();
+    if (user && (canManageTeam(user) || isStaff(user))) loadTeam();
   }, [user]);
 
   const allowedRoles = () => {
@@ -89,12 +89,16 @@ function Team() {
             <p className="text-brand-500 text-sm mt-1">
               {isManager(user)
                 ? "Manage staff assigned to you and assign them to events."
+                : isStaff(user)
+                ? "View managers and team members assigned to your events."
                 : "Manage managers and staff for your studio."}
             </p>
           </div>
-          <Button variant="accent" shine onClick={() => setShowCreate(true)}>
-            + Add Member
-          </Button>
+          {canManageTeam(user) && (
+            <Button variant="accent" shine onClick={() => setShowCreate(true)}>
+              + Add Member
+            </Button>
+          )}
         </div>
 
         {loading ? (
@@ -104,8 +108,8 @@ function Team() {
         ) : members.length === 0 ? (
           <EmptyState
             title="No team members"
-            description="Add managers and staff to help manage events and uploads."
-            action={<Button variant="accent" onClick={() => setShowCreate(true)}>Add Member</Button>}
+            description={isStaff(user) ? "You have no managers or staff assigned to your events." : "Add managers and staff to help manage events and uploads."}
+            action={canManageTeam(user) ? <Button variant="accent" onClick={() => setShowCreate(true)}>Add Member</Button> : null}
           />
         ) : (
           <Card padding={false}>
@@ -121,7 +125,7 @@ function Team() {
                     <Badge variant={member.isActive ? "success" : "neutral"} className="text-[10px]">
                       {member.isActive ? "Active" : "Inactive"}
                     </Badge>
-                    {member.role !== "studio_owner" && (
+                    {canManageTeam(user) && member.role !== "studio_owner" && (
                       <>
                         <Button variant="secondary" size="sm" onClick={() => toggleActive(member)}>
                           {member.isActive ? "Deactivate" : "Activate"}

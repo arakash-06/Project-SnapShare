@@ -205,10 +205,42 @@ const deleteStudio = async (req, res) => {
   }
 };
 
+const getPublicStudios = async (req, res) => {
+  try {
+    const studios = await Studio.find({}).select("studioName logo email");
+    res.status(200).json({ success: true, studios });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+const getPublicStudioById = async (req, res) => {
+  try {
+    const studio = await Studio.findById(req.params.id).select("studioName logo email phone address");
+    if (!studio) {
+      return res.status(404).json({
+        success: false,
+        message: "Studio not found",
+      });
+    }
+    res.status(200).json({
+      success: true,
+      studio,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
 module.exports = {
   createStudio,
   getAllStudios,
   getStudioById,
   updateStudio,
   deleteStudio,
+  getPublicStudios,
+  getPublicStudioById,
 };

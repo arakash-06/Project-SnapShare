@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import BrandLogo from "../components/ui/BrandLogo";
 import Button from "../components/ui/Button";
@@ -9,6 +10,19 @@ import Testimonials from "../components/ui/Testimonials";
 
 function LandingPage() {
   const navigate = useNavigate();
+  const [activeSlide, setActiveSlide] = useState(0);
+  const carouselImages = [
+    "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1920&q=80",
+    "https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&fit=crop&w=1920&q=80",
+    "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80"
+  ];
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % carouselImages.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, []);
 
   const marqueeItems = ["Weddings", "Corporate Events", "Birthdays", "Galas", "Concerts", "Reunions", "Festivals", "Private Parties"];
 
@@ -67,61 +81,23 @@ function LandingPage() {
       </nav>
 
       {/* Hero */}
-      <Spotlight className="hero-premium min-h-screen flex items-center pt-16">
-        <div className="max-w-7xl mx-auto px-6 py-20 lg:py-28 w-full">
-          <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
-            <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-brand-200/80 text-xs text-accent-600 mb-8 animate-fade-up shadow-sm">
-                <span className="w-1.5 h-1.5 rounded-full bg-accent-500 animate-pulse" />
-                <span className="uppercase tracking-[0.15em] font-medium">Event Photography Platform</span>
-              </div>
-
-              <h1 className="animate-fade-up delay-100">
-                <span className="block font-display text-6xl md:text-7xl lg:text-8xl font-light leading-[0.95] tracking-tight text-brand-900">
-                  Every moment,
-                </span>
-                <span className="block font-serif text-6xl md:text-7xl lg:text-8xl font-semibold italic leading-[0.95] tracking-tight text-gradient-champagne mt-1">
-                  captured & shared.
-                </span>
-              </h1>
-
-              <p className="mt-8 text-lg text-brand-500 max-w-md leading-relaxed font-light animate-fade-up delay-200">
-                The premium platform for event hosts to curate stunning photo galleries and for guests to discover their memories through intelligent face search.
-              </p>
-
-              <div className="mt-10 flex flex-col sm:flex-row gap-4 animate-fade-up delay-300">
-                <Button variant="accent" size="lg" shine onClick={() => navigate("/create-event")}>
-                  Create Your Event
-                </Button>
-                <Button variant="secondary" size="lg" onClick={() => navigate("/events")}>
-                  View Demo Events
-                </Button>
-              </div>
-
-              <div className="mt-16 flex items-center gap-8 animate-fade-up delay-500">
-                {[
-                  { n: "10K+", l: "Events" },
-                  { n: "2M+", l: "Photos" },
-                  { n: "<2s", l: "Face Search" },
-                ].map((s) => (
-                  <div key={s.l}>
-                    <div className="font-display text-3xl text-accent-600">{s.n}</div>
-                    <div className="text-[10px] uppercase tracking-[0.2em] text-brand-400 mt-0.5">{s.l}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="animate-slide-in-right delay-300 hidden lg:block">
-              <PhotoMosaic />
-            </div>
-          </div>
+      <Spotlight className="hero-premium min-h-[75vh] flex items-stretch pt-16">
+        <div className="w-full relative overflow-hidden bg-white border-b border-brand-200 h-[65vh] md:h-[75vh]">
+          {carouselImages.map((src, index) => (
+            <img 
+              key={src}
+              src={src} 
+              alt={`Nature Landscape Showcase ${index + 1}`}
+              className={`absolute inset-0 w-full h-full object-cover select-none transition-opacity duration-1000 ease-in-out ${
+                index === activeSlide ? "opacity-100" : "opacity-0"
+              }`}
+            />
+          ))}
+          <div className="absolute inset-0 bg-gradient-to-t from-brand-950/20 via-transparent to-brand-950/10 pointer-events-none" />
         </div>
       </Spotlight>
 
       <Marquee items={marqueeItems} />
-
-      <Testimonials />
 
       {/* Bento Features */}
       <section className="py-24 md:py-32 relative bg-white">

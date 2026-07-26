@@ -108,7 +108,23 @@ const createEvent = async (req, res) => {
 
 const getEvents = async (req, res) => {
   try {
-    const filter = getEventListFilter(req.user, req.query.studioId);
+    let filter;
+    if (req.user && req.user.role === "client") {
+      const User = require("../models/User");
+      const dbUser = await User.findById(req.user.userId || req.user.id);
+      if (dbUser) {
+        filter = {
+          $or: [
+            { clientEmail: dbUser.email },
+            { clientPhone: dbUser.phone },
+          ],
+        };
+      } else {
+        filter = { _id: null };
+      }
+    } else {
+      filter = getEventListFilter(req.user, req.query.studioId);
+    }
 
     const events = await Event.find(filter)
       .populate("studioId", "studioName email")

@@ -90,7 +90,7 @@ export const isStaff = (user) =>
 
   user && ["staff", "photographer"].includes(user.role);
 
-
+export const isClient = (user) => user && user.role === "client";
 
 export const isStudioTeam = (user) =>
 

@@ -9,6 +9,10 @@ const faceRoutes = require("./routes/faceRoutes");
 const authRoutes = require("./routes/authRoutes");
 const studioRoutes = require("./routes/studioRoutes");
 const userRoutes = require("./routes/userRoutes");
+const leadRoutes = require("./routes/leadRoutes");
+const quoteRoutes = require("./routes/quoteRoutes");
+const contractRoutes = require("./routes/contractRoutes");
+const invoiceRoutes = require("./routes/invoiceRoutes");
 
 const app = express();
 
@@ -35,6 +39,10 @@ app.use("/api/face", faceRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/studios", studioRoutes);
 app.use("/api/users", userRoutes);
+app.use("/api/leads", leadRoutes);
+app.use("/api/quotes", quoteRoutes);
+app.use("/api/contracts", contractRoutes);
+app.use("/api/invoices", invoiceRoutes);
 
 // Serve Uploaded Images
 app.use(
